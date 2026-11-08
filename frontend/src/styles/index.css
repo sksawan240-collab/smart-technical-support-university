@@ -1,0 +1,234 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ═══════════════════════════════════════════════════════════
+   CUSTOM UTILITY CLASSES
+═══════════════════════════════════════════════════════════ */
+@layer utilities {
+  .glass-card {
+    @apply bg-slate-900/80 backdrop-blur-2xl border border-cyan-500/20 shadow-glass rounded-2xl;
+  }
+
+  .glass-nav {
+    @apply bg-slate-950/80 backdrop-blur-xl border-b border-purple-500/20 sticky top-0 z-50;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-400 via-purple-400 to-pink-400;
+  }
+
+  .text-gradient-cyan {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-cyan-300 via-teal-200 to-emerald-300;
+  }
+
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-purple-300 via-fuchsia-300 to-pink-300;
+  }
+
+  .text-gradient-gold {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-amber-300 via-yellow-200 to-orange-300;
+  }
+
+  .text-gradient-fire {
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-rose-400 via-pink-400 to-amber-300;
+  }
+
+  .chromatic-border {
+    position: relative;
+    border: 1px solid transparent;
+    background-clip: padding-box;
+  }
+
+  .chromatic-border::before {
+    content: '';
+    position: absolute;
+    inset: -1px;
+    z-index: -1;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgba(56, 189, 248, 0.4), rgba(168, 85, 247, 0.4), rgba(244, 63, 94, 0.3));
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   BASE STYLES
+═══════════════════════════════════════════════════════════ */
+body {
+  @apply bg-slate-50 dark:bg-slate-950 text-slate-800 dark:text-slate-100 transition-colors duration-300;
+  background-image:
+    radial-gradient(circle at top right, rgba(59, 130, 246, 0.07), transparent 45%),
+    radial-gradient(circle at bottom left, rgba(139, 92, 246, 0.07), transparent 45%);
+  background-attachment: fixed;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   RAINBOW HEADER BORDER
+═══════════════════════════════════════════════════════════ */
+.header-rainbow-border {
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899,
+    #ef4444,
+    #f97316,
+    #eab308,
+    #22c55e,
+    #06b6d4,
+    #3b82f6
+  );
+  background-size: 200% 100%;
+  animation: rainbow-slide 4s linear infinite;
+}
+
+.footer-rainbow-top,
+.footer-rainbow-bottom {
+  background: linear-gradient(
+    90deg,
+    #3b82f6,
+    #8b5cf6,
+    #ec4899,
+    #06b6d4,
+    #10b981,
+    #3b82f6
+  );
+  background-size: 200% 100%;
+  animation: rainbow-slide 5s linear infinite;
+}
+
+@keyframes rainbow-slide {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   HERO DOTS PATTERN
+═══════════════════════════════════════════════════════════ */
+.hero-dots-pattern {
+  background-image: radial-gradient(circle, rgba(59, 130, 246, 0.35) 1px, transparent 1px);
+  background-size: 32px 32px;
+  animation: dots-drift 20s linear infinite;
+}
+
+@keyframes dots-drift {
+  0% { background-position: 0 0; }
+  100% { background-position: 32px 32px; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GRADIENT TEXT ANIMATION
+═══════════════════════════════════════════════════════════ */
+.animate-gradient-x {
+  background-size: 300% 300%;
+  animation: gradient-x 4s ease infinite;
+}
+
+@keyframes gradient-x {
+  0%, 100% { background-position: 0% 50%; }
+  50%       { background-position: 100% 50%; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SCROLL DOT
+═══════════════════════════════════════════════════════════ */
+.animate-scroll-dot {
+  animation: scroll-dot 2s ease-in-out infinite;
+}
+
+@keyframes scroll-dot {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%       { transform: translateY(16px); opacity: 0.3; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   GLASS CARD SHIMMER (Hover effect)
+═══════════════════════════════════════════════════════════ */
+.card-shimmer {
+  position: relative;
+  overflow: hidden;
+}
+.card-shimmer::after {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 50%;
+  height: 200%;
+  background: linear-gradient(
+    105deg,
+    transparent 40%,
+    rgba(255, 255, 255, 0.07) 50%,
+    transparent 60%
+  );
+  transform: skewX(-15deg);
+  animation: card-shimmer 6s ease-in-out infinite;
+}
+
+@keyframes card-shimmer {
+  0%, 100% { left: -60%; }
+  50%       { left: 110%; }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FLOATING PARTICLES (keyframe for custom usage)
+═══════════════════════════════════════════════════════════ */
+@keyframes float-up {
+  0% {
+    transform: translateY(0) scale(1);
+    opacity: 0.6;
+  }
+  100% {
+    transform: translateY(-40px) scale(0.5);
+    opacity: 0;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════
+   PULSE RING (notification badge)
+═══════════════════════════════════════════════════════════ */
+@keyframes pulse-ring {
+  0% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.6); }
+  70% { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+}
+
+.animate-pulse-ring {
+  animation: pulse-ring 2s cubic-bezier(0.455, 0.03, 0.515, 0.955) infinite;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   FADE IN UP (utility)
+═══════════════════════════════════════════════════════════ */
+@keyframes fade-in-up {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.6s ease both;
+}
+
+/* ═══════════════════════════════════════════════════════════
+   CUSTOM SCROLLBAR
+═══════════════════════════════════════════════════════════ */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(59, 130, 246, 0.3);
+  border-radius: 100px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(59, 130, 246, 0.6);
+}
+
+/* ═══════════════════════════════════════════════════════════
+   SELECTION COLOR
+═══════════════════════════════════════════════════════════ */
+::selection {
+  background: rgba(59, 130, 246, 0.25);
+  color: inherit;
+}
