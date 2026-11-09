@@ -4,6 +4,8 @@ from app.database.connection import connect_to_mongo, close_mongo_connection, ge
 from app.database.init_db import setup_database
 from app.api.v1 import auth, tickets, ai, ws, users, analytics, assets, announcements
 
+import utils.transport
+import utils.session
 app = FastAPI(title="Smart Technical Support University API", version="1.0.0")
 
 app.add_middleware(

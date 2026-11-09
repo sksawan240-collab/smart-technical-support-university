@@ -3,7 +3,7 @@
   "version": "1.0.0",
   "description": "FastAPI Backend for STSU",
   "scripts": {
-    "dev": "uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
-    "start": "uvicorn app.main:app --host 0.0.0.0 --port 8000"
+    "dev": "node init && uvicorn app.main:app --host 0.0.0.0 --port 8000 --reload",
+    "start": "node init && uvicorn app.main:app --host 0.0.0.0 --port 8000"
   }
 }
